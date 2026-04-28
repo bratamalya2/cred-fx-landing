@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import LoaderOne from "@/components/ui/loader-one";
+import { brandConfig } from "@/lib/brand.config";
 
 export function GlobalLoader() {
   // Start HIDDEN — only reveal after useEffect confirms it's the first visit.
@@ -33,11 +34,11 @@ export function GlobalLoader() {
     <div
       className={`fixed inset-0 z-[9999] flex flex-col items-center justify-center pointer-events-none transition-opacity duration-500 ${fadeLoader ? "opacity-0" : "opacity-100"
         }`}
-      style={{ backgroundColor: "#030D20" }}
+      style={{ backgroundColor: "#fbbf24" }}
     >
       <img
-        src="/images/logo-dark.png"
-        alt="Panagea Logo"
+        src={brandConfig.assets.logoLight}
+        alt={`${brandConfig.brandName} Logo`}
         className="h-12 w-auto mb-8 animate-pulse"
       />
       <LoaderOne />
